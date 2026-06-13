@@ -117,6 +117,37 @@ Copy `.env.local.example` → `.env.local` and fill in real keys from Supabase D
 - [x] Phase 3 — Builder iframe + postMessage bridge + API routes + reports list + dashboard
 - [x] Phase 4 — Power BI views + read-only role + `docs/powerbi-connection.md`
 - [x] Phase 5 — Landing page + Vercel deploy config + build passing ✓
-- [ ] Phase 6 (later) — Stripe billing (schema already has `profiles.plan`)
+- [x] Phase 6 — Mobile, UI polish & PWA ✓ — live at https://inspect-hub.vercel.app
+- [ ] Phase 7 (later) — Stripe billing (schema already has `profiles.plan`)
+
+## Phase 6 — UI, Mobile & PWA (completed 2026-06-13)
+
+**New packages:** `framer-motion ^12.40.0` · `lucide-react ^1.18.0` · `sonner ^2.0.7`
+
+**PWA files:**
+- `public/manifest.json` — theme `#059669`, display `standalone`, 2 app shortcuts
+- `public/icons/icon.svg` — emerald IH brand mark
+- `src/app/layout.tsx` — added `viewport` export, `theme-color` meta, manifest + apple-touch-icon links
+
+**Global styles (`src/app/globals.css`):**
+- Geist Sans font restored (Arial override removed)
+- `scroll-behavior: smooth`, `::selection` brand colour, shimmer `@keyframes`
+
+**Component changes:**
+| File | What changed |
+|------|-------------|
+| `src/app/page.tsx` | Full client component — framer-motion hero, stagger feature cards, scroll-triggered sections, animated FAQ, mobile hamburger nav |
+| `src/app/(auth)/login/LoginForm.tsx` | Card fade-in, `Loader2` spinner, `AlertCircle` error slide-in |
+| `src/app/(auth)/signup/page.tsx` | Same animation pattern + spring-scale success state with `Mail` icon |
+| `src/components/dashboard/DashboardNav.tsx` | Mobile hamburger (`Menu`/`X`), `AnimatePresence` slide-down drawer, active link `border-l-4` indicator |
+| `src/app/(dashboard)/dashboard/page.tsx` | Icon stat cards (FileText/TrendingUp/Zap), full-width mobile CTA, "View all →" link |
+| `src/app/(dashboard)/reports/page.tsx` | `sm:hidden` mobile card grid (coloured left border, full-width action buttons) + desktop table preserved |
+| `src/app/(dashboard)/builder/BuilderClient.tsx` | Replaced manual status pill with `sonner` `toast.promise()` + `<Toaster position="bottom-right" richColors closeButton />` |
+| `src/components/dashboard/DeleteReportButton.tsx` | `AnimatePresence` width-animate confirm/cancel, `Trash2` icon |
+| `src/app/(dashboard)/dashboard/loading.tsx` | New — shimmer skeleton screen |
+| `src/app/(dashboard)/reports/loading.tsx` | New — shimmer skeleton (cards mobile / table desktop) |
+
+**GitHub:** https://github.com/nawabmundayt-lab/Inspect-Hub
+**Live:** https://inspect-hub.vercel.app
 
 Full plan: `C:\Users\PSBA\.claude\plans\c-users-psba-downloads-inspechub-saas-g-delegated-beaver.md`
